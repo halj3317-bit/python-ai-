@@ -1,0 +1,25 @@
+import pandas as pd
+
+raw = {
+    "product": ["Widget A", "Widget B", "Widget C"],
+    "price": ["$1,234.50", "$567.89", "$2,345.00"],
+    "quantity": [10, 5, None],
+}
+
+df = pd.DataFrame(raw)
+
+# تنظيف السعر
+df["price"] = df["price"].apply(lambda x: float(x.replace("$", "").replace(",", "")))
+
+# تعويض الكمية الفارغة بـ 0
+df["quantity"] = df["quantity"].fillna(0)
+
+# حساب المجموع
+df["total"] = df["price"] * df["quantity"]
+
+# تصنيف السعر
+df["price_category"] = df["price"].apply(
+    lambda x: "low" if x < 600 else "med" if x < 1500 else "high"
+)
+
+print(df)
